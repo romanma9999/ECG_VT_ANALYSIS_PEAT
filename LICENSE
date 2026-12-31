@@ -1,21 +1,31 @@
-MIT License
+PEAT licensing guide
 
-Copyright (c) 2025 Roman
+This distribution includes software under several licenses. Permissions
+depend on the component and on what you redistribute.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Independent original PEAT code and documentation
+    MIT. Copyright (c) 2025 Roman. See LICENSES/MIT.txt.
+    This grant covers the project's own contributions where separable.
+    It does not extend to material taken from other projects.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+CinC2015 classifiers
+    The adapted FA and ML entries are distributed under GNU GPL version 3.
+    See ecg_algorithms/cinc2015/fuzzy_algebra/LICENSE.txt and
+    ecg_algorithms/cinc2015/logic_ml/LICENSE.txt. Keep the accompanying
+    author, attribution and model notices with these components.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+HTM and the Windows binary
+    The modified htm.core implementation and the combined HTM MEX binary
+    are distributed under GNU AGPL version 3. See external/htm.core/LICENSE.txt.
+    The dependency notices in external/htm.core/include/cereal also apply.
+
+Redistributing the integrated software
+    For covered combinations of the MATLAB code and the classifiers,
+    distribute the combined MATLAB work under GPLv3. The AGPLv3-covered
+    portion remains under AGPLv3. Section 13 of both licenses addresses
+    combinations of GPLv3 and AGPLv3 works. Keep the original notices.
+    The MIT grant alone cannot authorize distribution of the whole package.
+
+See THIRD_PARTY_NOTICES.md for the component boundaries, dated changes,
+source and build links, dependencies and dataset terms. The licenses
+themselves govern. No warranty is provided to the extent allowed by law.

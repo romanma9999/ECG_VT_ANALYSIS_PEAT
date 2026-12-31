@@ -2,6 +2,8 @@
 
 Local MATLAB simulations for ventricular tachycardia (VT) alarms. A classifier accepts or rejects the alarm. Two patient-specific detectors measure changes in ECG beats. PEAT assigns a confidence level to the classifier decision without changing it.
 
+[Licensing and credits](#licensing-and-credits) · [Windows binary notices and source](THIRD_PARTY_NOTICES.md#windows-htm-binary)
+
 ## Run one record
 
 Clone with `git clone https://github.com/romanma9999/ECG_VT_ANALYSIS_PEAT.git`. Start a fresh **64-bit MATLAB R2024b on Windows** in the repository root. Use a writable folder, default MATLAB path and enabled JVM. Install Signal Processing Toolbox and Statistics and Machine Learning Toolbox (the trained SVM). Parallel Computing Toolbox is optional for local process workers. Other platforms and versions are untested.
@@ -81,7 +83,7 @@ datasets/11/data/             RECORDS, event_labels.csv, benchmark_data_split.cs
 datasets/11/data/waveforms/   <record>/<event>.hea and <record>/<event>.dat
 ```
 
-`setup_peat` installs the [Windows MEX from v1.0.0](https://github.com/romanma9999/ECG_VT_ANALYSIS_PEAT/releases/tag/v1.0.0) if missing and checks the downloaded SHA-256. For manual installation, verify the hash in `setup_peat.m` and put `htm_ecgad_thin_bridge_mex_v2.mexw64` in `ecg_algorithms/htm/native/mex/`. An existing binary is trusted. The Microsoft Visual C++ x64 runtime must be available.
+`setup_peat` installs the [Windows MEX from v1.0.0](https://github.com/romanma9999/ECG_VT_ANALYSIS_PEAT/releases/tag/v1.0.0) if missing and checks the downloaded SHA-256. For manual installation, verify the hash in `setup_peat.m` and put `htm_ecgad_thin_bridge_mex_v2.mexw64` in `ecg_algorithms/htm/native/mex/`. An existing binary is trusted. The [release](https://github.com/romanma9999/ECG_VT_ANALYSIS_PEAT/releases/tag/v1.0.0) includes the matching source archive and `PEAT-v1.0.0-NOTICES.txt` for redistribution. The Microsoft Visual C++ x64 runtime must be available.
 
 To build from the included C++ sources in a fresh MATLAB session, install Visual Studio 2019 with Desktop development with C++ and a Windows SDK. Run `setup_path; build_htm_mex; setup_peat`. The build selects MATLAB's MSVC 2019 configuration and compiles the bridge and HTM sources together. No separate HTM library or WFDB installation is needed.
 
@@ -91,11 +93,10 @@ To build from the included C++ sources in a fresh MATLAB session, install Visual
 
 Each run has a separate folder under `results/` with settings, record IDs, split, ground truth, decisions, widths, detector flags `M` and `P`, levels and elapsed seconds. `saveDetails=true` adds per-record MAT files with signals, sample and beat scores and decision diagnostics. `peat_score` returns confusion counts, fractions and the 0–100 CinC score with a fivefold false-negative penalty. Undefined ratios are NaN. Filter rows by level, classifier agreement or decision before scoring. For detector-only scores pass `r.M` or `r.P` as the prediction.
 
-## Credits and licenses
+## Licensing and credits
 
-The root [MIT license](LICENSE) covers original project code. Third-party components retain their own terms.
+The [license guide](LICENSE) explains which terms apply to each part of PEAT. Independently authored project code is available under [MIT](LICENSES/MIT.txt). The adapted CinC2015 classifiers carry GPLv3 terms. The modified HTM implementation and combined Windows MEX carry AGPLv3 terms. Keep the [third-party notices](THIRD_PARTY_NOTICES.md) when redistributing the software.
 
-- [CinC2015 real-time entries](https://physionet.org/content/challenge-2015/1.0.0/) include the work of [Filip Plešinger, Petr Klimeš, Josef Halámek and Pavel Jurák](ecg_algorithms/cinc2015/fuzzy_algebra/ATTRIBUTION.txt) and [Vignesh Kalidas and Lakshman S. Tamil](ecg_algorithms/cinc2015/logic_ml/ATTRIBUTION.txt). The VT adapters retain the FA rules and ML SVM model with GPLv3 licenses in both directories. The local adaptations select VT, expose diagnostics and allow the optional FA interval.
-- The native release uses [htm.core v2.1.196](external/htm.core/LICENSE.txt) under AGPLv3 with the project’s connection-gap support, standalone logging and relative diagnostic paths. The matching sources and build script are included. [cereal 1.3.2](external/htm.core/include/cereal/LICENSE) and bundled dependencies include their own notices.
+The [CinC2015 Event 1 entries](https://archive.physionet.org/challenge/2015/sources/) provided the FA implementation by Filip Plešinger, Petr Klimeš, Josef Halámek and Pavel Jurák and the ML entry by Vignesh Kalidas, based on the work of Kalidas and Lakshman S. Tamil. We use [htm.core](https://github.com/htm-community/htm.core) and [cereal](https://github.com/USCiLab/cereal/tree/v1.3.2).
 
 Research code for offline evaluation. The examples generate simulation outputs and plots. Full-cohort results have not been independently recomputed here.

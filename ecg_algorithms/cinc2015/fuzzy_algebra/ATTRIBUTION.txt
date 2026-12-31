@@ -1,3 +1,12 @@
+PEAT modification notice — 2026-12-31
+This is a modified distribution of the CinC2015 Event 1 FA entry.
+The adapted classifier is distributed under GNU GPL version 3. See LICENSE.txt.
+The PEAT version selects the VT path, adapts the channel and alarm input,
+records diagnostic information, guards plotting and allows an optional
+FA analysis interval. The archived VT default remains 10 seconds.
+The original authors are listed in AUTHORS.txt.
+Source index: https://archive.physionet.org/challenge/2015/sources/
+
 CINC2015 fuzzy/algebra migration
 
 Original entry:

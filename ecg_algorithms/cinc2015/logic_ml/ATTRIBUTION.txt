@@ -1,3 +1,14 @@
+PEAT modification notice — 2026-12-31
+This is a modified distribution of the CinC2015 Event 1 ML entry.
+The adapted classifier is distributed under GNU GPL version 3. See LICENSE.txt.
+The PEAT version selects the VT path, resolves the SVM model locally and
+adds channel handling and decision diagnostics. The entry names Vignesh
+Kalidas in AUTHORS.txt. The paper also credits Lakshman S. Tamil.
+The trained vtchPredictive_Model.mat is unchanged from the entry.
+It accompanies the entry under its license notice. No independent grant
+of rights to the model or its training records is asserted.
+Source index: https://archive.physionet.org/challenge/2015/sources/
+
 Source algorithm: "Enhancing accuracy of arrhythmia classification by combining logical and machine learning techniques" (PhysioNet/CinC Challenge 2015).
 Original authors: Vignesh Kalidas and Lakshman S Tamil, The University of Texas at Dallas.
 Source location used for migration: repository paper-code archive for the named publication.

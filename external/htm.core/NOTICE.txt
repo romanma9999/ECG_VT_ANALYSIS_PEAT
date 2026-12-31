@@ -1,0 +1,18 @@
+PEAT modification notice — 2026-12-31
+
+This is a modified subset of HTM Community htm.core v2.1.196.
+Upstream: https://github.com/htm-community/htm.core
+The HTM sources retain their copyright notices, including those of
+Numenta, Inc. and David McDougall. The modified HTM implementation and
+the combined Windows HTM MEX are distributed under GNU AGPL version 3.
+See LICENSE.txt. The cereal header tree has separate notices.
+
+TemporalMemory.cpp and TemporalMemory.hpp contain the project's
+cellNewConnectionMaxSegmentsGap interface. The standalone build uses
+utils/Log.cpp for the thread-local log level in place of the network
+engine. Source line directives use relative filenames for diagnostics.
+The MATLAB bridge and build script are under ecg_algorithms/htm/native.
+
+The source corresponding to the v1.0.0 binary is available at
+https://github.com/romanma9999/ECG_VT_ANALYSIS_PEAT/tree/v1.0.0
+The release page links the complete source archive and binary notices.
