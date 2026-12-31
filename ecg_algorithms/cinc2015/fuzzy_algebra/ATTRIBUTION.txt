@@ -1,0 +1,26 @@
+CINC2015 fuzzy/algebra migration
+
+Original entry:
+False Alarms in Intensive Care Unit Monitors Detection of Life-threatening
+Arrhythmias Using Elementary Algebra, Descriptive Statistics and Fuzzy Logic
+
+Authors:
+Filip Plesinger
+Petr Klimes
+Josef Halamek
+Pavel Jurak
+
+Original organization:
+Institute of Scientific Instruments, Academy of Sciences of the Czech Republic,
+Brno, Czech Republic
+
+License:
+GNU General Public License version 3. See LICENSE.txt.
+
+Repository migration notes:
+The original challenge runner, dataset downloader, scoring script, and
+user-facing scripts are not vendored here. This folder keeps only the helper
+functions needed by the pipeline-native `cinc2015_fuzzy_algebra_record_process`
+adapter. Historical MATLAB function declarations were normalized to match their
+file names, and an unguarded diagnostic plot call was placed behind the original
+`doPictures()` flag for headless runtime compatibility.

@@ -1,0 +1,36 @@
+function stage1_data = htm_stage1_profile(signal_vec)
+% HTM_STAGE1_PROFILE - Stage 1 statistics for MATLAB-owned HTM flow.
+
+values = double(signal_vec(:));
+if isempty(values)
+    error('htm_ecg_record_process:HTMExecutionFailed', ...
+        'Stage 1 profiling requires a non-empty signal.');
+end
+
+diffs = diff(values);
+if isempty(diffs)
+    diffs = 0;
+end
+
+stage1_data = struct( ...
+    'value', struct( ...
+        'min', min(values), ...
+        'max', max(values), ...
+        'mean', mean(values), ...
+        'var', sample_var(values)), ...
+    'diff', struct( ...
+        'min', min(diffs), ...
+        'max', max(diffs), ...
+        'mean', mean(diffs), ...
+        'var', sample_var(diffs)));
+end
+
+function v = sample_var(x)
+% SAMPLE_VAR - Support sample var within the ECG algorithm implementation.
+x = double(x(:));
+if numel(x) <= 1
+    v = 0;
+else
+    v = var(x, 0);
+end
+end

@@ -1,0 +1,19 @@
+function envelope = htm_build_diagnostics_envelope(resolved_variant, lead_names, lead_diagnostics)
+% HTM_BUILD_DIAGNOSTICS_ENVELOPE Build aligned canonical record diagnostics.
+
+lead_names = string(lead_names(:));
+if isempty(lead_diagnostics)
+    lead_diagnostics = struct([]);
+end
+if numel(lead_names) ~= numel(lead_diagnostics)
+    error('htm_ecg_record_process:BadDiagnosticsAlignment', ...
+        'HTM diagnostics must contain one payload for each processed lead.');
+end
+
+envelope = struct( ...
+    'variant', char(string(resolved_variant.variant)), ...
+    'config_hash', char(string(resolved_variant.config_hash)), ...
+    'strategy', char(string(resolved_variant.strategy_name)), ...
+    'lead_names', lead_names, ...
+    'leads', lead_diagnostics);
+end

@@ -1,0 +1,23 @@
+function cfg = validate_learning_gate_config(cfg)
+% VALIDATE_LEARNING_GATE_CONFIG Validate only learning-gate ranges and enums.
+% Reference: ./specs/core/parameter_validation_rules.md
+
+assert_enum(cfg.enabled, [false, true], 'common_cfg:BadLearningGateEnabled', ...
+    'learning_gate.enabled must be true or false.');
+comparators = ["<", "<=", ">", ">="];
+assert_enum(string(cfg.beat_noise_score_comparator), comparators, ...
+    'common_cfg:BadLearningGateComparator', ...
+    'learning_gate.beat_noise_score_comparator must be one of: <, <=, >, >=.');
+assert_enum(string(cfg.baseline_wander_score_comparator), comparators, ...
+    'common_cfg:BadLearningGateComparator', ...
+    'learning_gate.baseline_wander_score_comparator must be one of: <, <=, >, >=.');
+assert_enum(string(cfg.anomaly_update_comparator), comparators, ...
+    'common_cfg:BadLearningGateComparator', ...
+    'learning_gate.anomaly_update_comparator must be one of: <, <=, >, >=.');
+end
+
+function assert_enum(value, allowed, error_id, message)
+if ~ismember(value, allowed)
+    error(error_id, message);
+end
+end

@@ -1,0 +1,4 @@
+Source algorithm: "Enhancing accuracy of arrhythmia classification by combining logical and machine learning techniques" (PhysioNet/CinC Challenge 2015).
+Original authors: Vignesh Kalidas and Lakshman S Tamil, The University of Texas at Dallas.
+Source location used for migration: repository paper-code archive for the named publication.
+Migration note: integrated as `cinc2015_logic_ml` through the repository CINC2015 record-decision adapter. The original predictive helper code and trained SVM model files are preserved in this folder with GPL-3.0 license text.

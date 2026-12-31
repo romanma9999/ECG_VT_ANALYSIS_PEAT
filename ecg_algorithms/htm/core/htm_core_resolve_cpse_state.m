@@ -1,0 +1,19 @@
+function cpse_state = htm_core_resolve_cpse_state(cfg, encoding_width)
+% HTM_CORE_RESOLVE_CPSE_STATE - Resolve CPSE encoder state for core loop.
+
+cpse_enabled = ~(double(cfg.channel_type) == 1 || ~cfg.cpse_encoder_enabled || double(cfg.cpse_len) == 1);
+cpse_state = struct( ...
+    'enabled', cpse_enabled, ...
+    'cpse_len', max(1, round(double(cfg.cpse_len))), ...
+    'permutation_pos', [], ...
+    'permutation_cpse', [], ...
+    'buffer', {cell(0, 1)}, ...
+    'current_len', 1);
+
+if ~cpse_enabled
+    return;
+end
+[position_perm, cpse_perm] = htm_generate_permutation_pair(encoding_width, cfg.permutation_seed);
+cpse_state.permutation_pos = position_perm(:).';
+cpse_state.permutation_cpse = cpse_perm(:).';
+end
